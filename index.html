@@ -1,0 +1,191 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trợ lý Chính trị số</title><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#073d32"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Trợ lý Chính trị số"><link rel="apple-touch-icon" href="./icon-192.png"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}body{margin:0;background:#eef3f5;color:#172b2b;font-family:'Be Vietnam Pro',Arial,sans-serif}a{text-decoration:none;color:inherit}aside{position:fixed;inset:0 auto 0 0;width:230px;background:linear-gradient(160deg,#073d32,#075849);color:white;padding:20px 12px;z-index:5;display:flex;flex-direction:column} .brand{text-align:center;color:#ffe19a;font-weight:800;font-size:19px;padding:0 0 24px}.brand img{width:76px;border-radius:50%;display:block;margin:0 auto 12px}nav a{display:flex;gap:12px;align-items:center;padding:16px 12px;border-radius:10px;margin:5px 0;font-size:14px;font-weight:600}nav a:hover,nav a.active{background:#078565}nav i{font-style:normal;font-size:24px}.sidepic{margin-top:auto;width:100%;border-radius:12px}main{margin-left:230px;min-height:100vh}.hero{min-height:160px;background:linear-gradient(90deg,#083d36 0%,#11694e 42%,transparent 75%),url('banner.webp') right center/auto 100% no-repeat,#125f48;color:white;padding:32px 25px;border-bottom:4px solid #e5b648}.hero h1{margin:0 0 12px;font-size:clamp(24px,3vw,42px);color:#ffe39a;font-weight:900}.hero p{margin:0;font-size:14px;max-width:65%}.content{padding:20px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.metric{padding:20px;border-radius:15px;color:white;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--c);box-shadow:0 5px 15px #16352b16}.metric strong{font-size:34px}.metric span{font-size:14px}.middle{display:grid;grid-template-columns:2.4fr 1fr;gap:16px;margin:18px 0}.panel{background:white;border-radius:16px;padding:16px;box-shadow:0 4px 18px #183b2e0d;min-width:0}.panel h2,.sectiontitle{font-size:18px;margin:0 0 16px;font-weight:800}.newsgrid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}.lead{min-height:245px;background:linear-gradient(0deg,#001b17dc,transparent),url('news.webp') center/cover;border-radius:12px;color:white;display:flex;align-items:end;padding:18px;font-weight:700}.newslist a{display:block;padding:16px 5px;border-bottom:1px solid #e3eae8;font-size:14px;font-weight:600}.newslist small{display:block;color:#647a75;margin-top:8px}.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700;font-size:14px}button{cursor:pointer;border:0;border-radius:8px;padding:10px;background:#e9f3ef;color:#075849;font:inherit}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12px}.calendar span{padding:9px 0;border-radius:5px;background:#f5f8f7}.calendar .weekday{background:#e0eee8;font-weight:700}.calendar .today{background:#087c5c;color:white;font-weight:800}.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.tile{min-height:175px;border-radius:14px;background:linear-gradient(90deg,var(--c) 15%,transparent),var(--pic) right center/auto 100% no-repeat,var(--c);color:white;padding:18px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s;box-shadow:0 4px 12px #16352b20}.tile:hover{transform:translateY(-4px)}.tile b{font-size:17px;max-width:70%}.tile i{font-size:28px;font-style:normal}.tile span{align-self:end;background:white;color:#123b33;border-radius:50%;padding:5px 10px}footer{text-align:center;color:#657b75;padding:24px;font-size:12px}.menu{display:none}.page{display:block}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:white;border-radius:14px;padding:18px}.span8{grid-column:span 8}.span7{grid-column:span 7}.span5{grid-column:span 5}.span4{grid-column:span 4}.field{margin:12px 0}.field label{display:block;margin-bottom:6px}input,textarea{width:100%;padding:12px;border:1px solid #ccd9d4;border-radius:8px;font:inherit}textarea{min-height:110px}.option{display:block;padding:10px}.option input{width:auto}.item,.notice,.msg{padding:12px;margin:8px 0;border-radius:8px;background:#f0f6f3}.chatbox{height:320px;overflow:auto}.user{background:#d6eee3}.muted{color:#657b75;font-size:13px}table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}@media(max-width:1150px){.tiles{grid-template-columns:repeat(3,1fr)}.middle{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){aside{transform:translateX(-100%);transition:.2s}aside.open{transform:none}main{margin:0}.menu{display:block;position:relative;z-index:6;margin:8px}.hero{min-height:140px;padding:20px 14px}.hero p{max-width:75%}.content{padding:12px}.tiles{grid-template-columns:repeat(2,1fr)}.metric{padding:12px}.metric strong{font-size:26px}.newsgrid{grid-template-columns:1fr}.span8,.span7,.span5,.span4{grid-column:span 12}.tile{min-height:145px}.tile b{font-size:15px}}.newslist a.liveitem{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:center;padding:9px 0}.liveitem img{width:86px;height:65px;object-fit:cover;border-radius:8px}.liveitem small{margin-top:5px;font-weight:400}.newscontrols{display:flex;gap:6px;margin-top:8px}.newscontrols button{padding:4px 14px}.lead{background-position:center;background-size:cover}.lead span{line-height:1.45}#liveDate{display:block;margin-top:8px}#newsStatus{margin-bottom:0}@media(max-width:700px){.lead{min-height:210px}.newslist a.liveitem{grid-template-columns:90px minmax(0,1fr)}}#installAppBtn,#androidInstallBtn{display:inline-block;margin-top:14px;padding:10px 19px;border:1px solid #ffffff55;border-radius:30px;background:linear-gradient(135deg,#d8b75e,#f5df9b);color:#173b2b;font-size:14px;font-weight:800;box-shadow:0 4px 12px #0003}#installAppBtn[hidden],#androidInstallBtn[hidden]{display:none}#installAppBtn:hover,#androidInstallBtn:hover{background:#ffe19a}@media(max-width:700px){#installAppBtn,#androidInstallBtn{font-size:12px;padding:9px 14px}}</style></head><body><aside id="sidebar"><div class="brand"><img src="logo.webp" alt="Logo">TRỢ LÝ<br>CHÍNH TRỊ SỐ</div><nav><a class="active" href="index.html"><i>⌂</i>Trang chủ</a><a class="" href="thuvien.html"><i>▤</i>Thư viện bài học</a><a class="" href="trolyai.html"><i>✦</i>Trợ lý AI</a><a class="" href="kiemtra.html"><i>☑</i>Kiểm tra kiến thức</a><a class="" href="tinhhuong.html"><i>◇</i>Tình huống học tập</a><a class="" href="thongke.html"><i>▥</i>Thống kê kết quả</a></nav><img class="sidepic" src="sidebar.webp" alt=""></aside><main><button class="menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ Danh mục</button><header class="hero"><h1>TRỢ LÝ CHÍNH TRỊ SỐ</h1><p>Nền tảng hỗ trợ đổi mới giáo dục chính trị cấp tiểu đoàn</p><button type="button" id="installAppBtn" hidden>📲 Cài đặt ứng dụng</button><button type="button" id="androidInstallBtn" hidden>📲 CÀI ĐẶT TRÊN ANDROID</button></header><div class="content"><div class="metrics"><div class="metric" style="--c:#075a9c"><span>Chuyên đề đang có</span><strong id="lessonsCount">21+</strong></div><div class="metric" style="--c:#00845e"><span>Câu hỏi trong ngân hàng</span><strong id="questionsCount">70</strong></div><div class="metric" style="--c:#d77b12"><span>Lượt làm bài trên thiết bị</span><strong id="attempts">0</strong></div><div class="metric" style="--c:#6446a8"><span>Điểm trung bình</span><strong id="average">—</strong></div></div><div class="middle"><section class="panel"><h2>▣ TIN TỨC – HOẠT ĐỘNG</h2><div class="newsgrid"><div><a class="lead" id="liveLead" href="https://www.qdnd.vn/" target="_blank" rel="noopener noreferrer"><span id="liveTitle">Đang tải tin tức nổi bật…</span></a><small id="liveDate" class="muted"></small><div class="newscontrols"><button id="newsPrev" aria-label="Tin trước">‹</button><button id="newsNext" aria-label="Tin sau">›</button></div></div><div class="newslist" id="liveList"></div></div><p class="muted" id="newsStatus" role="status">Đang kết nối nguồn tin…</p></section><section class="panel"><h2>▦ LỊCH HOẠT ĐỘNG</h2><div class="calhead"><button onclick="move(-1)">‹</button><span id="month"></span><button onclick="move(1)">›</button></div><div class="calendar" id="calendar"></div><p class="muted">Lịch tháng </p></section></div><h2 class="sectiontitle">▦ CÁC CHỨC NĂNG CHÍNH</h2><div class="tiles"><a class="tile" href="thuvien.html" style="--c:#075a9c;--pic:url(thuvien.webp)"><i>▤</i><b>Thư viện bài học</b><span>→</span></a><a class="tile" href="trolyai.html" style="--c:#00845e;--pic:url(trolyai.webp)"><i>✦</i><b>Trợ lý AI</b><span>→</span></a><a class="tile" href="kiemtra.html" style="--c:#d77b12;--pic:url(kiemtra.webp)"><i>☑</i><b>Kiểm tra kiến thức</b><span>→</span></a><a class="tile" href="tinhhuong.html" style="--c:#6446a8;--pic:url(tinhhuong.webp)"><i>◇</i><b>Tình huống học tập</b><span>→</span></a><a class="tile" href="thongke.html" style="--c:#007a80;--pic:url(thongke.webp)"><i>▥</i><b>Thống kê kết quả</b><span>→</span></a></div></div><footer>TRỢ LÝ CHÍNH TRỊ SỐ · Nền tảng học tập điện tử</footer></main><script>let now=new Date(),y=now.getFullYear(),m=now.getMonth();function draw(){document.getElementById('month').textContent=`Tháng ${m+1} năm ${y}`;let h=['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<span class="weekday">${x}</span>`).join('');let start=(new Date(y,m,1).getDay()+6)%7;for(let i=0;i<start;i++)h+='<span></span>';for(let d=1;d<=new Date(y,m+1,0).getDate();d++)h+=`<span class="${y===now.getFullYear()&&m===now.getMonth()&&d===now.getDate()?'today':''}">${d}</span>`;document.getElementById('calendar').innerHTML=h}function move(n){let d=new Date(y,m+n,1);y=d.getFullYear();m=d.getMonth();draw()}draw();try{let s=JSON.parse(localStorage.getItem('politicalScores')||'[]');document.getElementById('attempts').textContent=s.length;document.getElementById('average').textContent=s.length?(s.reduce((a,b)=>a+b.score,0)/s.length).toFixed(1):'—'}catch(e){}
+const RSS_API='https://script.google.com/macros/s/AKfycbzjVwFWK5Jo7uPOm6wPU383AFb8aAH7MjnlASWLGYkcovLyJI0fj9uP4072jMk5pLzCSw/exec';
+let liveNews=[],newsIndex=0,newsTimer,newsRequest;
+const el=id=>document.getElementById(id);
+function safeNewsUrl(value){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:''}catch(e){return ''}}
+function newsDate(value){const d=new Date(value);return value&&!isNaN(d.getTime())?d.toLocaleDateString('vi-VN'):''}
+function renderLiveNews(){if(!liveNews.length)return;const item=liveNews[newsIndex];el('liveLead').href=item.link;el('liveTitle').textContent=item.title;el('liveDate').textContent=newsDate(item.pubDate);el('liveLead').style.backgroundImage=item.thumbnail?'linear-gradient(0deg,#001b17dc,transparent),url('+JSON.stringify(item.thumbnail)+')':'linear-gradient(135deg,#075849,#075a9c)';const list=el('liveList');list.replaceChildren();for(let i=1;i<Math.min(4,liveNews.length);i++){const n=liveNews[(newsIndex+i)%liveNews.length];const a=document.createElement('a');a.className='liveitem';a.href=n.link;a.target='_blank';a.rel='noopener noreferrer';const img=document.createElement('img');img.alt='';img.src=n.thumbnail||'news.webp';img.onerror=()=>{img.onerror=null;img.remove();a.style.gridTemplateColumns='1fr'};const text=document.createElement('div');text.textContent=n.title;const date=document.createElement('small');date.textContent=newsDate(n.pubDate);text.append(date);a.append(img,text);list.append(a)}}
+function stepNews(n){if(liveNews.length){newsIndex=(newsIndex+n+liveNews.length)%liveNews.length;renderLiveNews()}}
+el('newsPrev').onclick=()=>stepNews(-1);el('newsNext').onclick=()=>stepNews(1);
+function newsFailed(){clearTimeout(newsRequest);el('newsStatus').textContent=liveNews.length?'Chưa cập nhật được tin mới. Đang hiển thị tin đã tải.':'Chưa kết nối được nguồn tin. Bấm vào ảnh để mở Báo Quân đội nhân dân.';if(!liveNews.length)el('liveTitle').textContent='Xem tin tức tại Báo Quân đội nhân dân'}
+function homeRssCallback(data){clearTimeout(newsRequest);if(!data||!data.success||!Array.isArray(data.items)){newsFailed();return}const items=data.items.map(n=>({...n,link:safeNewsUrl(n.link),thumbnail:safeNewsUrl(n.thumbnail)})).filter(n=>n.link&&n.title);if(!items.length){newsFailed();return}liveNews=items;newsIndex=0;renderLiveNews();el('newsStatus').textContent='Cập nhật lúc '+new Date().toLocaleTimeString('vi-VN');clearInterval(newsTimer);newsTimer=setInterval(()=>stepNews(1),8000)}
+function loadHomeNews(){const old=el('rssScript');if(old)old.remove();const script=document.createElement('script');script.id='rssScript';script.src=RSS_API+'?callback=homeRssCallback&t='+Date.now();script.onerror=newsFailed;clearTimeout(newsRequest);newsRequest=setTimeout(newsFailed,20000);document.body.append(script)}
+loadHomeNews();setInterval(loadHomeNews,300000);
+
+// Thống kê tự động từ thư viện và ngân hàng câu hỏi.
+async function homeReadPage(path){
+ const response=await fetch(path,{cache:'no-store'});
+ if(!response.ok)throw new Error('Không đọc được '+path);
+ return await response.text();
+}
+async function homeCountPage(path,selector){
+ const doc=new DOMParser().parseFromString(await homeReadPage(path),'text/html');
+ const count=doc.querySelectorAll(selector).length;
+ if(!count)throw new Error('Không tìm thấy chuyên đề: '+path);
+ return count;
+}
+function homeCountOnline(){
+ return new Promise((resolve,reject)=>{
+  const callback='homeLessons_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+  const script=document.createElement('script');
+  let timer;
+  function cleanup(){clearTimeout(timer);delete window[callback];script.remove();}
+  window[callback]=data=>{cleanup();if(data&&data.success&&Array.isArray(data.items))resolve(data.items.length);else reject(new Error('Dữ liệu bài giảng không hợp lệ'));};
+  script.onerror=()=>{cleanup();reject(new Error('Không kết nối được kho bài giảng'));};
+  timer=setTimeout(()=>{cleanup();reject(new Error('Hết thời gian chờ'));},20000);
+  script.src='https://script.google.com/macros/s/AKfycbxLGgGFIyO4whFiPAG-4g1pp2qvygq1V01Jth0bVjPEtd9l9OKl-vCe89DGU76T6z0o/exec?action=list&callback='+callback+'&_='+Date.now();
+  document.body.appendChild(script);
+ });
+}
+async function homeUpdateLessons(){
+ const target=document.getElementById('lessonsCount');
+ const results=await Promise.allSettled([
+  homeCountPage('gdct-csm.html','.lesson-box'),
+  homeCountPage('gdct-hsq-ch.html','.lesson-box'),
+  homeCountPage('gdct-lylich-chinhtri.html','.category-card[data-category]'),
+  homeCountOnline()
+ ]);
+ const fallback=[6,12,3,0];
+ const total=results.reduce((sum,r,i)=>sum+(r.status==='fulfilled'?r.value:fallback[i]),0);
+ const complete=results.every(r=>r.status==='fulfilled');
+ target.textContent=String(total).padStart(2,'0')+(results[3].status==='fulfilled'?'':'+');
+ target.title=complete?'Tổng số chuyên đề và bài giảng hiện có':'Có dữ liệu chưa tải được; sử dụng số chuyên đề theo mã nguồn đã cung cấp.';
+}
+async function homeUpdateQuestions(){
+ const target=document.getElementById('questionsCount');
+ try{
+  const html=await homeReadPage('kiemtra.html');
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  const source=Array.from(doc.querySelectorAll('script')).map(s=>s.textContent).join('\n');
+  const initial=source.match(/\bconst\s+bank\s*=\s*(\[.*?\])\s*;/s);
+  if(!initial)throw new Error('Không tìm thấy ngân hàng');
+  const groups=[JSON.parse(initial[1])];
+  for(const match of source.matchAll(/\bbank\.push\(\s*\.\.\.\s*(\[.*?\])\s*\)\s*;/gs))groups.push(JSON.parse(match[1]));
+  target.textContent=String(groups.flat().filter(q=>q&&typeof q.q==='string'&&Array.isArray(q.a)).length).padStart(2,'0');
+ }catch(error){target.textContent='70';target.title='Số câu hỏi theo mã nguồn đã cung cấp; chưa cập nhật được dữ liệu mới.';}
+}
+homeUpdateLessons();homeUpdateQuestions();
+
+</script><script>
+/* ================= ĐĂNG KÝ PWA ================= */
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      const registration = await navigator.serviceWorker.register("./sw.js");
+      await registration.update();
+      console.log("Service Worker đã đăng ký thành công");
+    } catch (error) {
+      console.error("Lỗi đăng ký Service Worker:", error);
+    }
+  });
+}
+
+/* ================= CÀI ĐẶT ỨNG DỤNG ================= */
+
+let deferredPrompt = null;
+
+const installBtn = document.getElementById("installAppBtn");
+const androidBtn = document.getElementById("androidInstallBtn");
+
+const isIOS =
+  /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" &&
+   navigator.maxTouchPoints > 1);
+
+const isAndroid = /Android/i.test(navigator.userAgent);
+
+const isStandalone =
+  window.matchMedia("(display-mode: standalone)").matches ||
+  navigator.standalone === true;
+
+/* Hiển thị nút cài đặt */
+
+function showInstallButton() {
+  installBtn.hidden = isStandalone || isAndroid;
+  androidBtn.hidden = isStandalone || !isAndroid;
+}
+
+showInstallButton();
+
+/* Nhận sự kiện cài đặt từ trình duyệt */
+
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredPrompt = event;
+  showInstallButton();
+});
+
+/* Xử lý khi bấm cài đặt */
+
+async function installApplication() {
+
+  if (deferredPrompt) {
+
+    try {
+      await deferredPrompt.prompt();
+
+      const choice = await deferredPrompt.userChoice;
+
+      deferredPrompt = null;
+
+      if (choice.outcome === "accepted") {
+        installBtn.hidden = true;
+        androidBtn.hidden = true;
+      } else {
+        showInstallButton();
+      }
+
+    } catch (error) {
+      console.error(error);
+      showInstallButton();
+    }
+
+    return;
+  }
+
+  if (isIOS) {
+
+    alert(
+      "HƯỚNG DẪN CÀI ĐẶT TRÊN IPHONE/IPAD\n\n" +
+      "1. Mở website bằng Safari.\n" +
+      "2. Nhấn nút Chia sẻ.\n" +
+      "3. Chọn Thêm vào màn hình chính.\n" +
+      "4. Nhấn Thêm."
+    );
+
+  } else if (isAndroid) {
+
+    alert(
+      "HƯỚNG DẪN CÀI ĐẶT TRÊN ANDROID\n\n" +
+      "1. Mở website bằng Google Chrome.\n" +
+      "2. Nhấn dấu ba chấm ở góc trên.\n" +
+      "3. Chọn Cài đặt ứng dụng hoặc Thêm vào màn hình chính.\n" +
+      "4. Xác nhận cài đặt."
+    );
+
+  } else {
+
+    alert(
+      "HƯỚNG DẪN CÀI ĐẶT TRÊN MÁY TÍNH\n\n" +
+      "1. Mở website bằng Chrome hoặc Microsoft Edge.\n" +
+      "2. Mở menu dấu ba chấm.\n" +
+      "3. Tìm chức năng Cài đặt trang web dưới dạng ứng dụng.\n" +
+      "4. Xác nhận cài đặt."
+    );
+
+  }
+}
+
+installBtn.addEventListener("click", installApplication);
+androidBtn.addEventListener("click", installApplication);
+
+/* Ẩn nút khi đã cài đặt thành công */
+
+window.addEventListener("appinstalled", () => {
+  deferredPrompt = null;
+  installBtn.hidden = true;
+  androidBtn.hidden = true;
+  console.log("Đã cài đặt ứng dụng thành công");
+});
+</script></body></html>
