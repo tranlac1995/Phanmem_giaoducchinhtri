@@ -300,7 +300,7 @@ html,body{font-family:'Be Vietnam Pro',Arial,sans-serif}body{padding:0;backgroun
           <textarea id="question" rows="1" placeholder="Nhập câu hỏi của bạn tại đây..." aria-label="Nhập câu hỏi"></textarea>
           <button class="send" id="sendBtn" type="submit" aria-label="Gửi câu hỏi">➤</button>
         </form>
-        <label style="display:block;font-size:12px;color:#07543b;margin-top:8px"><input type="checkbox" id="searchEnabled" checked> Cho phép tìm kiếm Google khi cần</label><p class="hint">Nhấn Enter để gửi · Shift + Enter để xuống dòng. Không nhập thông tin mật hoặc thông tin cá nhân nhạy cảm.</p>
+        <p style="font-size:12px;color:#07543b;margin:8px 0 0">Tự động tra cứu Internet khi cần xác minh thông tin.</p><p class="hint">Nhấn Enter để gửi · Shift + Enter để xuống dòng. Không nhập thông tin mật hoặc thông tin cá nhân nhạy cảm.</p>
       </div>
     </section>
   </main>
@@ -310,7 +310,7 @@ html,body{font-family:'Be Vietnam Pro',Arial,sans-serif}body{padding:0;backgroun
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <style>.bubble pre{overflow:auto;background:#edf3f5;padding:12px;border-radius:8px;white-space:pre}.bubble table{border-collapse:collapse;display:block;overflow:auto}.bubble td,.bubble th{border:1px solid #ccd8d9;padding:6px}.bubble p{margin:0 0 8px}.bubble{min-width:0}.copy-answer{display:block;margin-top:8px;border:1px solid #dce7ed;background:white;color:#07543b;border-radius:6px;padding:5px 9px;cursor:pointer}</style>
 <script>
-const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbz-GPvt0WgdiHAvgl4PBJi_J7ieLlaj53FMFxD3jwTtK37l08VjhCc3NaZ6dfOlU5NA7g/exec";
+const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbz98lTAB3E5CWQtsCcCT9X_ayYHpt02yV173AOa6vDT7NN7Yi63egakm9XPHG2K5ltE/exec";
 const messages=document.getElementById('messages'), question=document.getElementById('question'), form=document.getElementById('chatForm'), sendBtn=document.getElementById('sendBtn'), clearBtn=document.getElementById('clearBtn');
 const storageKey='troly_daidoi8_history_v2';
 let history=[];try{const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(saved))history=saved.filter(x=>x&&['user','model'].includes(x.role)&&typeof x.text==='string').slice(-20);}catch(e){}
@@ -320,7 +320,7 @@ function addMessage(text,who,sources=[]){
  const avatar=document.createElement('div');avatar.className='mini-avatar';avatar.textContent=who==='user'?'●':'✦';
  const bubble=document.createElement('div');bubble.className='bubble';
  if(who!=='user'&&window.marked&&window.DOMPurify){bubble.innerHTML=DOMPurify.sanitize(marked.parse(text),{FORBID_TAGS:['img','iframe','form','style']});}else bubble.textContent=text;
- if(Array.isArray(sources)&&sources.length){const section=document.createElement('div');section.style.marginTop='12px';const title=document.createElement('strong');title.textContent='Nguồn tham khảo từ Google';section.append(title);sources.forEach((source,i)=>{try{const url=new URL(source.url);if(url.protocol!=='https:')return;const a=document.createElement('a');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.style.display='block';a.textContent=(i+1)+'. '+(source.title||url.hostname);section.append(a);}catch(e){}});bubble.append(section);}
+ if(Array.isArray(sources)&&sources.length){const section=document.createElement('div');section.style.marginTop='12px';const title=document.createElement('strong');title.textContent='Nguồn tìm kiếm tham khảo';section.append(title);sources.forEach((source,i)=>{try{const url=new URL(source.url);if(url.protocol!=='https:')return;const a=document.createElement('a');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.style.display='block';a.textContent=(i+1)+'. '+(source.title||url.hostname);section.append(a);}catch(e){}});bubble.append(section);}
  if(who==='bot'){const b=document.createElement('button');b.className='copy-answer';b.textContent='Sao chép';b.onclick=async()=>{try{await navigator.clipboard.writeText(text);b.textContent='Đã sao chép';}catch(e){b.textContent='Không sao chép được';}};bubble.append(b);}
  row.append(avatar,bubble);messages.append(row);messages.scrollTop=messages.scrollHeight;return row;
 }
@@ -331,7 +331,7 @@ async function sendQuestion(value){
  if(text.length>16000){addMessage('Câu hỏi quá dài. Vui lòng chia nhỏ.','bot');return;}
  document.querySelector('.suggestions')?.remove();addMessage(text,'user');question.value='';question.style.height='auto';sendBtn.disabled=true;clearBtn.disabled=true;
  const pending=addMessage('Đang suy nghĩ…','status');const request=[...history,{role:'user',text}].slice(-20);const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),120000);
- try{const response=await fetch(API_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({history:request,search:document.getElementById('searchEnabled').checked}),signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status);const data=await response.json();if(!data.reply)throw Error(data.error||'Không có câu trả lời');pending.remove();addMessage(data.reply+(data.truncated?'\n\n[Câu trả lời bị giới hạn độ dài. Bạn có thể yêu cầu viết tiếp.]':''),'bot',data.sources);history=[...request,{role:'model',text:data.reply,sources:data.sources||[]}].slice(-20);save();}catch(e){pending.remove();addMessage('Lỗi: '+(e.name==='AbortError'?'Hết thời gian chờ':e.message),'bot');question.value=text;}finally{clearTimeout(timer);sendBtn.disabled=false;clearBtn.disabled=false;question.focus();}
+ try{const response=await fetch(API_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({history:request}),signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status);const data=await response.json();if(!data.reply)throw Error(data.error||'Không có câu trả lời');pending.remove();addMessage(data.reply+(data.truncated?'\n\n[Câu trả lời bị giới hạn độ dài. Bạn có thể yêu cầu viết tiếp.]':''),'bot',data.sources);history=[...request,{role:'model',text:data.reply,sources:data.sources||[]}].slice(-20);save();}catch(e){pending.remove();addMessage('Lỗi: '+(e.name==='AbortError'?'Hết thời gian chờ':e.message),'bot');question.value=text;}finally{clearTimeout(timer);sendBtn.disabled=false;clearBtn.disabled=false;question.focus();}
 }
 form.addEventListener('submit',e=>{e.preventDefault();sendQuestion(question.value);});
 question.addEventListener('input',()=>{question.style.height='auto';question.style.height=Math.min(question.scrollHeight,120)+'px';});
